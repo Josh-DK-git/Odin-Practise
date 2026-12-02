@@ -18,14 +18,52 @@ let listEnter=new Array();
 let noEntry=["Phil","Lola"];
 //this could be changed to a user input, right now its just static data
 console.log(admitted.textContent);
-;for(let i=0;i<people.length;i++)
+let storeAdmitted=new Array();
+let storeRefused=new Array();
+let cA=0;
+let cR=0;
+
+let completeA=new String();
+let completeR=new String();
+
+for(let i=0;i<people.length;i++)
 {
-	if(people[i]==noEntry[0] || people[i]==noEntry[1])
+	console.log(people[i]);
+	if(people[i]!=noEntry[0] &&  people[i]!=noEntry[1])
 	{
-		refused.textContent=refused.textContent.concat(" "+people[i]);
+		storeAdmitted[cA]=people[i];
+		cA++;
 	}
 	else
 	{
-		admitted.textContent=admitted.textContent(" "+people[i]);
+		storeRefused[cR]=people[i];
+		cR++;
 	}
 }
+
+for(let i=0;i<cA;i++)
+{
+	if(i!=cA-1)
+	{
+		completeA=completeA.concat(storeAdmitted[i]+", ");
+	}
+	else
+	{
+		completeA=completeA.concat(storeAdmitted[i]+".");
+	}
+}
+for(let i=0;i<cR;i++)
+{
+	if(i!=cR-1)
+	{
+		completeR=completeR.concat(storeRefused[i]+", ");
+	}
+	else
+	{
+		completeR=completeR.concat(storeRefused[i]+".");
+	}
+}
+
+admitted.textContent=admitted.textContent.concat(" "+completeA);
+refused.textContent=refused.textContent.concat(" "+completeR);
+
