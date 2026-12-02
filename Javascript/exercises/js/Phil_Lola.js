@@ -11,13 +11,13 @@ const people = [
   "Bruce",
 ];
 
-const admitted= document.querySelector(".admitted");
+let admitted= document.querySelector(".admitted");
 const refused= document.querySelector(".refused");
 
 let listEnter=new Array();
 let noEntry=["Phil","Lola"];
 //this could be changed to a user input, right now its just static data
-console.log(admitted);
+console.log(admitted.textContent);
 ;for(let i=0;i<people.length;i++)
 {
 	if(people[i]==noEntry[0] || people[i]==noEntry[1])
