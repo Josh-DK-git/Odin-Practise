@@ -37,19 +37,37 @@
         let input = document.querySelector("input");
         let btn = document.querySelector("button");
         let list = new Array();
+        let listId = new Array();
         let c = 0;
 
-        let li = document.createElement("li");
-        let span = document.createElement("span");
-        let clear = document.createElement("button");
-        clear.textContent = "delete"
-        let swi = false;
         btn.addEventListener("click", (e) => {
             e.preventDefault();
-            list[c] = input.value;
-            c++;
+
+            let li = document.createElement("li");
+            let span = document.createElement("span");
+            let clear = document.createElement("button");
+            clear.textContent = "delete"
+
+            span.textContent = input.value;
+
+            li.appendChild(span);
+            li.appendChild(clear);
+            ulList.appendChild(li);
+
+            clear.addEventListener("click", (e) => {
+                e.preventDefault();
+                input.focus();
+                li.remove();
+            })
+
             console.log(list);
+            input.focus();
         });
+
+
+
+
+
     </script>
 </body>
 
