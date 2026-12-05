@@ -28,7 +28,7 @@ div1a.append(h1a);
 div1a.append(p1b);
 
 let btn1= document.querySelector("button");
-btn1.setAttribute("style","width:100%;height:100vh; font-size:100px; background-color:none; border:none;")
+
 btn1.textContent="Click me bro!!!";
 btn1.addEventListener("click",(e)=>
 {
