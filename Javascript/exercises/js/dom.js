@@ -28,12 +28,15 @@ div1a.append(h1a);
 div1a.append(p1b);
 
 let btn1= document.querySelector("button");
-btn1.addEventListener("click",()=>
+btn1.setAttribute("style","width:100%;height:100vh; font-size:100px;")
+btn1.textContent="Click me bro!!!";
+btn1.addEventListener("click",(e)=>
 {
 	document.body.append(p1a);
 	document.body.append(h3a);
 	document.body.append(div1a);
-			
+	e.target.style.cursor="none";
+	console.log(e);
 });
 
 
